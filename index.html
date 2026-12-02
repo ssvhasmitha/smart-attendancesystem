@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendEase | Smart Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">A</span><span>AttendEase</span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-section="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-item" data-section="students"><span>♙</span> Students</button>
+    <button class="nav-item" data-section="attendance"><span>✓</span> Attendance</button>
+    <button class="nav-item" data-section="ai"><span>✦</span> AI Assistant</button>
+    <div class="sidebar-bottom"><div class="avatar">AD</div><div><b>Administrator</b><small>Attendance Manager</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">OVERVIEW</span><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="today" id="todayLabel"></span><button class="primary" id="quickMark">＋ Mark attendance</button></div></header>
+
+    <section id="dashboardSection" class="section">
+      <div class="welcome"><div><p class="eyebrow light">SMART ATTENDANCE MANAGEMENT</p><h2>Good day, Administrator 👋</h2><p>Here’s what’s happening with your classroom today.</p></div><div class="welcome-mark">✓</div></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon purple">♙</span></div><strong id="totalCount">0</strong><small>Registered students</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon green">✓</span></div><strong id="presentCount">0</strong><small>Marked present</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Absent today</span><span class="stat-icon orange">–</span></div><strong id="absentCount">0</strong><small>Marked absent</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Attendance rate</span><span class="stat-icon blue">％</span></div><strong id="rateCount">0%</strong><small>Based on today’s records</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Today’s attendance</h3><p>Quick view of student attendance</p></div><button class="text-button" data-go="attendance">View attendance →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>STATUS</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="studentsSection" class="section hidden">
+      <div class="section-intro"><div><h2>Student directory</h2><p>Manage your registered students in one place.</p></div><button class="primary" id="addStudentBtn">＋ Add student</button></div>
+      <div class="panel"><div class="toolbar"><input id="studentSearch" placeholder="Search by name, ID or course..." /><span class="muted" id="studentTotal"></span></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>EMAIL</th><th>ACTIONS</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+    </section>
+
+    <section id="attendanceSection" class="section hidden">
+      <div class="section-intro"><div><h2>Daily attendance</h2><p>Record and review attendance for your class.</p></div><div class="inline-controls"><input type="date" id="attendanceDate"><button class="primary" id="saveAttendance">Save attendance</button></div></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Class register</h3><p>Select a status for each student.</p></div><button class="text-button" id="exportCsv">↓ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>ATTENDANCE STATUS</th></tr></thead><tbody id="attendanceRows"></tbody></table></div><div class="panel-footer"><span id="markedSummary">0 students marked</span><span>Changes are saved in this browser.</span></div></div>
+      <div class="panel history-panel"><div class="panel-heading"><div><h3>Attendance history</h3><p>Previously saved attendance records.</p></div></div><div id="historyList" class="history-list"></div></div>
+    </section>
+
+    <section id="aiSection" class="section hidden">
+      <div class="section-intro"><div><h2>AI Attendance Assistant</h2><p>Ask Gemini AI to analyze attendance and suggest practical actions.</p></div><span class="ai-chip">✦ Powered by Google Gemini</span></div>
+      <div class="panel ai-panel">
+        <div class="ai-intro"><div class="ai-spark">✦</div><div><h3>Ask about your class</h3><p>The assistant uses the student list and saved attendance records currently in this browser.</p></div></div>
+        <div class="suggestions"><button class="suggestion" data-prompt="Identify students whose attendance is below 75% and explain the calculation.">Students below 75%</button><button class="suggestion" data-prompt="Summarize the class attendance and highlight important patterns.">Class attendance summary</button><button class="suggestion" data-prompt="Suggest practical steps to improve attendance for students with low attendance.">Improvement suggestions</button></div>
+        <label class="ai-label" for="aiQuestion">Your question</label>
+        <textarea id="aiQuestion" rows="3" placeholder="Example: Which students need attention and why?"></textarea>
+        <div class="ai-actions"><span class="muted">Do not enter sensitive personal information.</span><button class="primary" id="askAiBtn">✦ Ask Gemini AI</button></div>
+        <div id="aiResult" class="ai-result hidden" aria-live="polite"></div>
+      </div>
+      <p class="muted ai-note">AI-generated insights may be inaccurate. Verify attendance calculations against the original records.</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="studentModal"><form class="modal" id="studentForm"><div class="modal-head"><div><span class="eyebrow">STUDENT DETAILS</span><h2 id="modalTitle">Add student</h2></div><button type="button" class="close" id="closeModal">×</button></div><input type="hidden" id="editId"><label>Full name<input id="studentName" required placeholder="e.g. Ananya Sharma"></label><label>Student ID<input id="studentId" required placeholder="e.g. STU001"></label><label>Course / Department<input id="studentCourse" required placeholder="e.g. Computer Science"></label><label>Email address<input id="studentEmail" type="email" placeholder="student@example.com"></label><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Save student</button></div></form></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
